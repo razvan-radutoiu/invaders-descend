@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4ikabeyramr5"]
+
+[ext_resource type="Script" uid="uid://b56dtb1cyd1ea" path="res://scripts/tutorial_overlay.gd" id="1_3d8bu"]
+[ext_resource type="FontFile" uid="uid://can1jon64vyaw" path="res://scripts/fonts/MegamaxJonathanToo-YqOq2.ttf" id="2_cuu4x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cuu4x"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -62.0
+offset_top = -132.0
+offset_right = 16.0
+offset_bottom = -132.0
+script = ExtResource("1_3d8bu")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 0
+offset_left = 748.0
+offset_top = 472.0
+offset_right = 1148.0
+offset_bottom = 622.0
+scale = Vector2(1.5, 1.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_cuu4x")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TutorialLabel" type="Label" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0.1338625, 1)
+theme_override_fonts/font = ExtResource("2_cuu4x")
+text = "use [W][A][S][D] to move
+
+[click] to shoot
+
+[Q] or [E] to swap formation"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

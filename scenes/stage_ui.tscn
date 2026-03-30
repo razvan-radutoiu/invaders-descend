@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0e3cqhoplysg"]
+
+[ext_resource type="Script" uid="uid://bxmtbjmtr0ugp" path="res://scripts/stage_counter.gd" id="1_7s3va"]
+[ext_resource type="FontFile" uid="uid://can1jon64vyaw" path="res://scripts/fonts/MegamaxJonathanToo-YqOq2.ttf" id="2_xgamb"]
+
+[node name="StageUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = 23.0
+offset_right = -7.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-20, 0)
+script = ExtResource("1_7s3va")
+
+[node name="StageText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 23.0
+offset_right = 104.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("2_xgamb")
+theme_override_font_sizes/font_size = 24
+text = "STAGE:"
+
+[node name="StageAmount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 23.0
+offset_right = 226.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("2_xgamb")
+theme_override_font_sizes/font_size = 24
+text = "1"

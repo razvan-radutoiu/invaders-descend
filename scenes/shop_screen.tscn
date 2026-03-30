@@ -1,0 +1,155 @@
+[gd_scene load_steps=10 format=3 uid="uid://bescqnrn5e50v"]
+
+[ext_resource type="Script" uid="uid://dm36kiqt4gb6p" path="res://scripts/shop_screen.gd" id="1_ca2qj"]
+[ext_resource type="Script" uid="uid://clsjybmsyseem" path="res://scripts/fonts/matrix.gd" id="2_hoavx"]
+[ext_resource type="FontFile" uid="uid://can1jon64vyaw" path="res://scripts/fonts/MegamaxJonathanToo-YqOq2.ttf" id="2_kg3i0"]
+[ext_resource type="Texture2D" uid="uid://b0eugnnrjqvaa" path="res://assets/Alien_1.png" id="4_neyh7"]
+[ext_resource type="Texture2D" uid="uid://vmgexa23fkng" path="res://assets/Alien_2.png" id="5_jbbiy"]
+[ext_resource type="Texture2D" uid="uid://ck2p00i87jnyo" path="res://assets/Alien_3.png" id="5_rutho"]
+[ext_resource type="AudioStream" uid="uid://cykbsabbp70rc" path="res://assets/sounds/stage_clear.mp3" id="7_rutho"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmjja"]
+bg_color = Color(0.21176471, 0.3019608, 0.21176471, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 1, 0.012258053, 1)
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_hoavx"]
+script = ExtResource("2_hoavx")
+metadata/_custom_type_script = "uid://clsjybmsyseem"
+
+[node name="ShopScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ca2qj")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1117.0
+offset_top = 118.0
+offset_right = 1817.0
+offset_bottom = 818.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hmjja")
+
+[node name="ShopTitle" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 51.0
+offset_right = 533.0
+offset_bottom = 101.0
+theme_override_colors/default_color = Color(0.10633057, 1, 0.12196463, 1)
+theme_override_fonts/normal_font = ExtResource("2_kg3i0")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[matrix clean=2.0 dirty=1.0 span=50]UPGRADE SHOP[/matrix]"
+horizontal_alignment = 1
+custom_effects = [SubResource("RichTextEffect_hoavx")]
+
+[node name="UpgradesContainer" type="VBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 0
+offset_left = 348.0
+offset_top = 101.0
+offset_right = 666.0
+offset_bottom = 482.0
+theme_override_constants/separation = 20
+
+[node name="Upgrade1" type="Button" parent="Panel/UpgradesContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+text = "Fire Rate"
+
+[node name="Upgrade2" type="Button" parent="Panel/UpgradesContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+text = "Damage"
+
+[node name="Upgrade3" type="Button" parent="Panel/UpgradesContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+text = "Speed"
+expand_icon = true
+
+[node name="Upgrade4" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 0
+offset_left = 570.0
+offset_top = 394.0
+offset_right = 668.0
+offset_bottom = 474.0
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+icon = ExtResource("5_rutho")
+expand_icon = true
+
+[node name="Upgrade5" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 0
+offset_left = 459.0
+offset_top = 394.0
+offset_right = 561.0
+offset_bottom = 474.0
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+icon = ExtResource("5_jbbiy")
+expand_icon = true
+
+[node name="Upgrade6" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 0
+offset_left = 348.0
+offset_top = 394.0
+offset_right = 450.0
+offset_bottom = 474.0
+theme_override_fonts/font = ExtResource("2_kg3i0")
+theme_override_font_sizes/font_size = 18
+icon = ExtResource("4_neyh7")
+expand_icon = true
+
+[node name="NextRoundBtn" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 572.0
+offset_right = 509.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0, 0.8745098, 0.007720524, 1)
+theme_override_colors/font_pressed_color = Color(0.23713422, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.04358318, 1)
+theme_override_font_sizes/font_size = 24
+text = "NEXT ROUND"
+
+[node name="StageClear" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_rutho")
+volume_db = -13.0
+stream_paused = true
+
+[node name="InfoPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1145.0
+offset_top = 219.0
+offset_right = 1436.0
+offset_bottom = 399.0
+
+[node name="InfoLabel" type="RichTextLabel" parent="InfoPanel"]
+layout_mode = 0
+offset_right = 291.0
+offset_bottom = 180.0
+theme_override_fonts/normal_font = ExtResource("2_kg3i0")
+bbcode_enabled = true
+autowrap_mode = 2
+
+[connection signal="pressed" from="Panel/Upgrade4" to="." method="_on_upgrade_4_pressed"]
+[connection signal="pressed" from="Panel/Upgrade5" to="." method="_on_upgrade_5_pressed"]
+[connection signal="pressed" from="Panel/Upgrade6" to="." method="_on_upgrade_6_pressed"]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbwp6eijf6j85"]
+
+[ext_resource type="Script" uid="uid://bel61w2igqfg6" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.78630215, 0.09448009, 2.8878452e-07, 1)
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ahhtf")
+
+[node name="HealthBarContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = -123.0
+offset_top = -35.0
+offset_right = 462.0
+offset_bottom = 22.0
+
+[node name="HealthLabel" type="Label" parent="HealthBarContainer"]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HealthBarContainer"]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_ahhtf")
+max_value = 50.0
+show_percentage = false

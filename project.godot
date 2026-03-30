@@ -1,0 +1,38 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Invaders: Descend"
+run/main_scene="uid://b5gc0ndiudnsj"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Signal_Debugger="*res://addons/SignalVisualizer/Debugger/SignalDebugger.gd"
+CoinsManager="*res://scripts/CoinsManager.gd"
+ScoreManager="*res://scripts/ScoreManager.gd"
+GameManager="*res://scripts/GameManager.gd"
+StageManager="*res://scripts/StageManager.gd"
+TransitionManager="*res://scripts/TransitionManager.gd"
+HighScoreManager="*res://scripts/HighScoreManager.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/mode=3
+window/size/resizable=false
+window/size/borderless=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/SignalVisualizer/plugin.cfg")

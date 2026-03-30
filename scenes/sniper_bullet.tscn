@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccghelc64ckbc"]
+
+[ext_resource type="Script" uid="uid://v1hrgecfsoyn" path="res://scripts/defense_bullet.gd" id="1_30l6k"]
+[ext_resource type="Texture2D" uid="uid://b8173jt4yw2be" path="res://assets/laser.png" id="2_lrtcr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3cl3"]
+size = Vector2(89.5, 12.000001)
+
+[node name="DefenseBullet" type="Area2D"]
+rotation = 1.5707964
+script = ExtResource("1_30l6k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(37.205444, -1.8375828)
+scale = Vector2(-0.20682116, 0.10976209)
+texture = ExtResource("2_lrtcr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(33.25, -2.0000002)
+shape = SubResource("RectangleShape2D_q3cl3")

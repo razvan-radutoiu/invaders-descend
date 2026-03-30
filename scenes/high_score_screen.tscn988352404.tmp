@@ -1,0 +1,117 @@
+[gd_scene load_steps=9 format=3 uid="uid://bfx0n5oq4abe8"]
+
+[ext_resource type="Script" uid="uid://bvixr0hgfn470" path="res://scripts/high_score_screen.gd" id="1_0sxvh"]
+[ext_resource type="FontFile" uid="uid://can1jon64vyaw" path="res://scripts/fonts/MegamaxJonathanToo-YqOq2.ttf" id="2_xcvt4"]
+[ext_resource type="Shader" uid="uid://c5ft7adutqyaj" path="res://assets/shaders/CRT.gdshader" id="3_leejj"]
+[ext_resource type="Texture2D" uid="uid://bm28n2hehwlv" path="res://assets/space.jpg" id="4_e5n7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6y43w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_87pqu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3hi6h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4l77r"]
+resource_local_to_scene = true
+shader = ExtResource("3_leejj")
+shader_parameter/screen_resolution = Vector2(480, 270)
+shader_parameter/scanline_intensity = 0.10000000475
+shader_parameter/color_bleed_weight = 0.2000000095
+
+[node name="HighScoreScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0sxvh")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoresLabel" type="RichTextLabel" parent="Panel"]
+z_index = 100
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "SCORES"
+fit_content = true
+scroll_following = true
+scroll_following_visible_characters = true
+
+[node name="BackButton" type="Button" parent="Panel"]
+z_index = 1
+layout_mode = 0
+offset_left = 916.0
+offset_top = 716.0
+offset_right = 1017.0
+offset_bottom = 757.0
+theme_override_colors/font_pressed_color = Color(0.0986135, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0.09951489, 0.9372549, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.020421386, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_xcvt4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_6y43w")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_87pqu")
+text = "Back"
+flat = true
+
+[node name="ClearButton" type="Button" parent="Panel"]
+z_index = 10
+layout_mode = 0
+offset_left = 901.0
+offset_top = 756.0
+offset_right = 1025.0
+offset_bottom = 797.0
+theme_override_colors/font_pressed_color = Color(1, 0, 0.04910755, 1)
+theme_override_colors/font_hover_color = Color(0.9490196, 0, 0.052859776, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.014251649, 0, 1)
+theme_override_fonts/font = ExtResource("2_xcvt4")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3hi6h")
+text = "Clear
+"
+flat = true
+
+[node name="CRT" type="ColorRect" parent="."]
+z_index = 100
+material = SubResource("ShaderMaterial_4l77r")
+layout_mode = 0
+offset_right = 496.1344
+offset_bottom = 1074.0
+scale = Vector2(3.8799973, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1924.0
+offset_top = -1079.0
+offset_right = -4.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_e5n7s")
+metadata/_edit_lock_ = true

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://3u7hq6gu7nq8"]
+
+[ext_resource type="Texture2D" uid="uid://bm28n2hehwlv" path="res://assets/space.jpg" id="1_bkp1e"]
+
+[node name="Background" type="ColorRect"]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="space" type="Sprite2D" parent="."]
+position = Vector2(964, 537)
+texture = ExtResource("1_bkp1e")

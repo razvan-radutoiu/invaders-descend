@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccmjn250hy6p6"]
+
+[ext_resource type="Script" uid="uid://bqbioeutaa6c2" path="res://scripts/defense.gd" id="1_x22fi"]
+[ext_resource type="PackedScene" uid="uid://5rk3oholb80r" path="res://scenes/explosion.tscn" id="2_o2y5x"]
+[ext_resource type="Texture2D" uid="uid://b2ukin6evwg7s" path="res://assets/defender.png" id="2_x22fi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x22fi"]
+size = Vector2(128, 51)
+
+[node name="Defense" type="Area2D"]
+script = ExtResource("1_x22fi")
+health = 5
+max_health = 5
+explosion_scene = ExtResource("2_o2y5x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.5000052, 0.50000066)
+scale = Vector2(0.9734043, 0.63809526)
+texture = ExtResource("2_x22fi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_x22fi")

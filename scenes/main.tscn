@@ -1,0 +1,98 @@
+[gd_scene load_steps=18 format=3 uid="uid://bagfnrdym04qh"]
+
+[ext_resource type="Script" uid="uid://cpp1jwnlgso3s" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cgbeu4i8te7fl" path="res://scenes/formation.tscn" id="1_o5qli"]
+[ext_resource type="Shader" uid="uid://c5ft7adutqyaj" path="res://assets/shaders/CRT.gdshader" id="2_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cbwp6eijf6j85" path="res://scenes/hud.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://djxlkgej7unqd" path="res://scenes/game_over_screen.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cedxb2p57rps4" path="res://scenes/victory_screen.tscn" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://3u7hq6gu7nq8" path="res://scenes/background.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bescqnrn5e50v" path="res://scenes/shop_screen.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://duuip08segmmk" path="res://scenes/game_manager.tscn" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://cx2qjkk0u6opq" path="res://assets/crosshair.png" id="10_choun"]
+[ext_resource type="Script" uid="uid://doeaw8dgak8f1" path="res://scripts/crosshair.gd" id="10_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://dw5iqt8cbtasb" path="res://assets/sounds/level5.ogg" id="12_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://bhmp7wk2ouwmm" path="res://scenes/coins_ui.tscn" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://cd0suk2ud7a0e" path="res://scenes/score_ui.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://b0e3cqhoplysg" path="res://scenes/stage_ui.tscn" id="15_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://c4ikabeyramr5" path="res://scenes/tutorial_overlay.tscn" id="16_jbj1t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_choun"]
+resource_local_to_scene = true
+shader = ExtResource("2_85g3d")
+shader_parameter/screen_resolution = Vector2(480, 270)
+shader_parameter/scanline_intensity = 0.10000000475
+shader_parameter/color_bleed_weight = 0.2000000095
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0wfyh")
+
+[node name="CRT" type="ColorRect" parent="."]
+z_index = 100
+material = SubResource("ShaderMaterial_choun")
+offset_right = 496.1344
+offset_bottom = 1074.0
+scale = Vector2(3.8799973, 1)
+
+[node name="Formation" parent="." instance=ExtResource("1_o5qli")]
+
+[node name="EnemyHealth" parent="." instance=ExtResource("3_tbgi4")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 793.0
+offset_top = 1050.0
+offset_right = 793.0
+offset_bottom = 1050.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GameOverScreen" parent="." instance=ExtResource("4_tefeu")]
+offset_left = 960.0
+offset_top = 540.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="VictoryScreen" parent="." instance=ExtResource("5_o6xl0")]
+process_mode = 3
+offset_left = 960.0
+offset_top = 540.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Background" parent="." instance=ExtResource("6_tefeu")]
+offset_right = 1920.0
+offset_bottom = 1200.0
+mouse_filter = 2
+
+[node name="ShopScreen" parent="." instance=ExtResource("7_o6xl0")]
+
+[node name="GameManager" parent="." instance=ExtResource("8_85g3d")]
+
+[node name="Crosshair" type="Node2D" parent="."]
+z_index = 1
+scale = Vector2(0.2, 0.2)
+script = ExtResource("10_ya4ey")
+
+[node name="Sprite2D" type="Sprite2D" parent="Crosshair"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("10_choun")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_jbj1t")
+parameters/looping = true
+
+[node name="CoinsUI" parent="." instance=ExtResource("13_trceg")]
+offset_left = 1709.0
+offset_right = 1709.0
+
+[node name="ScoreUI" parent="." instance=ExtResource("14_a8y0u")]
+
+[node name="StageUI" parent="." instance=ExtResource("15_jkv2x")]
+offset_left = 0.0
+offset_top = 32.0
+offset_right = 0.0
+offset_bottom = 32.0
+
+[node name="TutorialOverlay" parent="." instance=ExtResource("16_jbj1t")]

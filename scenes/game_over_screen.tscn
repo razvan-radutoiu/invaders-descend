@@ -1,0 +1,145 @@
+[gd_scene load_steps=9 format=3 uid="uid://djxlkgej7unqd"]
+
+[ext_resource type="Script" uid="uid://8dhdwyd7mdyc" path="res://scripts/game_over_screen.gd" id="1_iwahs"]
+[ext_resource type="FontFile" uid="uid://can1jon64vyaw" path="res://scripts/fonts/MegamaxJonathanToo-YqOq2.ttf" id="2_61w2s"]
+[ext_resource type="Script" uid="uid://clsjybmsyseem" path="res://scripts/fonts/matrix.gd" id="3_jw6e5"]
+[ext_resource type="PackedScene" uid="uid://cjlkxmbfbk1iq" path="res://scenes/name_entry_dialog.tscn" id="4_wa2qn"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_wa2qn"]
+script = ExtResource("3_jw6e5")
+metadata/_custom_type_script = "uid://clsjybmsyseem"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw6e5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.8, 0.020357896, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa2qn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.97259986, 0.93279433, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cyfkl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="GameOverScreen" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_iwahs")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_61w2s")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+
+[node name="Score" type="RichTextLabel" parent="CenterContainer/GameOverLabel"]
+visible = false
+layout_mode = 0
+offset_left = 231.0
+offset_top = 61.0
+offset_right = 363.0
+offset_bottom = 111.0
+theme_override_fonts/normal_font = ExtResource("2_61w2s")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "0"
+fit_content = true
+custom_effects = [SubResource("RichTextEffect_wa2qn")]
+
+[node name="ScoreText" type="RichTextLabel" parent="CenterContainer/GameOverLabel"]
+visible = false
+layout_mode = 0
+offset_left = 89.0
+offset_top = 61.0
+offset_right = 221.0
+offset_bottom = 111.0
+theme_override_fonts/normal_font = ExtResource("2_61w2s")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[matrix]SCORE: "
+fit_content = true
+custom_effects = [SubResource("RichTextEffect_wa2qn")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Retry" type="Button" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.0
+offset_top = 78.0
+offset_right = -55.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8745098, 0.006785404, 1)
+theme_override_constants/outline_size = 1
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("2_61w2s")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jw6e5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wa2qn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cyfkl")
+text = "Retry"
+
+[node name="GiveUp" type="Button" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = 78.0
+offset_right = 177.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8745098, 0.006785404, 1)
+theme_override_constants/outline_size = 1
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("2_61w2s")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jw6e5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wa2qn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cyfkl")
+text = "Give up"
+
+[node name="NameEntryDialog" parent="." instance=ExtResource("4_wa2qn")]
+layout_mode = 1
+offset_left = -47.0
+offset_top = 108.0
+offset_right = -47.0
+offset_bottom = 108.0
